@@ -1,0 +1,61 @@
+# Mac start-up check, for the public GitHub repo only. Gitea ignores this folder (it uses
+# .gitea/workflows). Started by hand: Actions > mac-check > Run workflow, with a version.
+#
+# On a real Apple-chip Mac and a real Intel Mac it downloads that version's release files from
+# this repo's Releases page, checks them against SHA256SUMS, unpacks the zip the way the Finder
+# does, checks the code signature, and runs the program with --version and --help.
+# It proves the Mac programs start. It cannot test the Gatekeeper warning (files fetched by curl
+# are not marked as downloaded) or a sign-in.
+#
+# Hardening: no third-party actions and no checkout, only shell commands; read-only permissions;
+# the version typed in is passed as an environment variable and checked, never pasted into the
+# script, so it cannot inject commands.
+name: mac-check
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version to check, for example 0.1.0'
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  start:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15        # Apple chip
+            rid: osx-arm64
+          - runner: macos-15-intel  # Intel chip
+            rid: osx-x64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    steps:
+      - name: Download, verify, unpack and start the program
+        env:
+          VERSION: ${{ inputs.version }}
+          RID: ${{ matrix.rid }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          case "$VERSION" in
+            *[!0-9.]* | "" ) echo "The version must look like 0.1.0"; exit 1 ;;
+          esac
+          echo "Machine: $(uname -m), macOS $(sw_vers -productVersion)"
+          base="https://github.com/$REPO/releases/download/v$VERSION"
+          zip="todont-export-$VERSION-$RID.zip"
+          curl -fsSLO "$base/$zip"
+          curl -fsSLO "$base/SHA256SUMS"
+          awk -v f="$zip" '$2 == f' SHA256SUMS > check.txt
+          test -s check.txt || { echo "$zip is not listed in SHA256SUMS"; exit 1; }
+          shasum -a 256 -c check.txt
+          ditto -x -k "$zip" .
+          prog="todont-export-$VERSION/todont-export"
+          test -x "$prog"
+          codesign --verify --verbose=2 "$prog"
+          "$prog" --version
+          "$prog" --help

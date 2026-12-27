@@ -78,7 +78,11 @@ from Linux; both macOS builds keep their ad-hoc signature after compression (che
 macOS arm64 binaries must be at least ad-hoc signed to run. **Spike result (2026-11-27, SDK
 10.0.115 on Linux):** `dotnet publish -r osx-arm64|osx-x64 --self-contained -p:PublishSingleFile=true`
 already embeds a valid ad-hoc signature (LC_CODE_SIGNATURE, CodeDirectory flag 0x2), so no extra
-signing tool is needed in CI. Still to confirm: the binary starts on a real Apple Silicon Mac.
+signing tool is needed in CI. **Windows x64 confirmed (2026-11-28, by the owner):** the published `v0.1.0` zip, following the
+user guide (Unblock, Extract All, run, prompts) worked start to finish with no surprises.
+**macOS: released as untested (decided 2026-12-27).** No Mac tester was available; the guide and
+README say so and ask Mac users for feedback (GitHub Issues once the mirror exists).
+Still to confirm: the binary starts on a real Apple Silicon Mac.
 The owner has no Mac. Proposal (decide when building CI): a small smoke-test workflow on the public
 GitHub mirror's free macOS arm64 runner that downloads the release build and runs it; all building
 stays on Gitea. Gatekeeper screenshots for the user guide come from the first Mac user; until
@@ -217,7 +221,8 @@ An existing app imports `export.json`. **Do not invent a new format.**
   the fixed PHP tool: 11 lists, 7,164 tasks, 7,161 byte-identical, the other 3 differ only in
   `exportProblems` wording (the same 3 attachment 401s); counts and all manifest hashes verify.
   The PHP tool now also treats a missing `checklistItems`/`linkedResources` under `$expand` as
-  empty, so the local `reference/` copy should be refreshed from the PHP tool's repository.
+  empty. The local `reference/` copy was refreshed with that version (2026-11-28) and the golden
+  test passes against it.
 
 ## More decisions (2026-11-27)
 
@@ -266,7 +271,9 @@ An existing app imports `export.json`. **Do not invent a new format.**
 - `spikes/`: throwaway experiments kept for reference; not part of the product.
 - Shared settings in `Directory.Build.props` (warnings are errors, NuGet lock files, version).
 - Build order: 1 skeleton + questions ✅, 2 sign-in + list choice ✅, 3+4 export.json, manifest
-  and attachments ✅ (built together), 5 readable copies ✅, 6 polish ✅, 7 CI ✅ + `v0.1.0`, 8 user guide.
+  and attachments ✅ (built together), 5 readable copies ✅, 6 polish ✅, 7 CI ✅ + `v0.1.0`, 8 user guide ✅
+  (`docs/USER-GUIDE.md`, linked from `README.md`; text only for now: add Windows SmartScreen and
+  macOS screenshots when available; mentions Smart App Control, which has no "Run anyway").
 - Polish (step 6): if Microsoft cannot be reached 3 times in a row, reading pauses with a plain
   "No connection to Microsoft… press Enter to try again (q = stop)" and nothing read is lost; a
   last-resort catch shows plain words only (technical details only with `--details`); leftover
@@ -297,6 +304,30 @@ An existing app imports `export.json`. **Do not invent a new format.**
 - Downloads are about 6-7 MB each.
 - To update the SDK image: pick a newer exact tag, look up its digest, update `build.yml`, and make
   sure the dev machine's .NET runtime matches (or regenerate the lock files).
+
+## Public repo (GitHub), decided 2026-12-27
+
+- **Fresh public history**: the private Gitea repo keeps the full history (its commits carry the
+  owner's real email). The public repo gets its own short history on a local orphan branch
+  `public`: one commit per update, made by `build/public-snapshot.sh <ref> "<message>" [<version>]`
+  from the files of a private commit or tag, signed with the owner's GitHub noreply address from
+  `git config todont.publicEmail` (local only). With a version it adds the annotated tag
+  `public/v<version>`, pushed as `v<version>`. The script refuses to reuse a tag and fails if the
+  real email shows up in the public history.
+- **Path to GitHub**: a second Gitea repo (the public one, see CLAUDE.local.md) receives the
+  `public` branch as its `main` plus the public tags; its Gitea **push mirror** forwards
+  everything to the GitHub repo under the owner's personal account. Never push `main` or private
+  tags to the public Gitea repo.
+- **Releases on GitHub**: the files built by Gitea CI (already checked) are uploaded by hand, so
+  they are byte-identical on both sites and one `SHA256SUMS` covers both.
+- **`.github/workflows/mac-check.yml`**: runs only on GitHub (Gitea ignores `.github/` because
+  `.gitea/workflows` exists). Started by hand with a version; on `macos-15` (Apple chip) and
+  `macos-15-intel` it downloads the release, checks `SHA256SUMS`, unpacks with `ditto`, checks
+  the signature and runs `--version` / `--help`. No third-party actions, read-only permissions,
+  the input passed via env and validated. Cannot test Gatekeeper (curl sets no quarantine) or
+  sign-in.
+- `docs/PRIVACY.md` and `docs/TERMS.md`: for the Entra app's Privacy and Terms URLs (GitHub
+  addresses of those pages). `SECURITY.md`: GitHub private vulnerability reporting.
 
 ## Commit safety tooling
 
