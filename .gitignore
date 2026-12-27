@@ -1,0 +1,13 @@
+# Private, host-specific notes (never commit)
+CLAUDE.local.*
+
+# Export output holds personal data
+ms-todo-export-*/
+
+# .NET build output
+bin/
+obj/
+artifacts/
+
+# Reference implementation stays local (names another project)
+reference/

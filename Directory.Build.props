@@ -1,0 +1,21 @@
+<Project>
+  <!-- Settings shared by every project. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Deterministic>true</Deterministic>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- Report anything that trimming (smaller downloads) could break, in every build. -->
+    <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+    <!-- Release downloads carry no debug-symbol files. -->
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <!-- Pin every NuGet package to an exact, checksummed version (packages.lock.json). -->
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <Version>0.1.0</Version>
+    <Product>ToDon't Export</Product>
+    <Copyright>Copyright (c) 2026, Charles E Vopicka</Copyright>
+  </PropertyGroup>
+</Project>

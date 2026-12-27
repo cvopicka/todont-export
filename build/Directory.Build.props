@@ -1,0 +1,4 @@
+<Project>
+  <!-- The scripts in build/ are small standalone tools run by CI ("dotnet run build/x.cs").
+       This file stops them from picking up the app's settings in ../Directory.Build.props. -->
+</Project>

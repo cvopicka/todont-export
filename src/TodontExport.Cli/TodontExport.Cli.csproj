@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The text (console) front end: all screen wording lives here. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>todont-export</AssemblyName>
+    <RootNamespace>TodontExport.Cli</RootNamespace>
+    <!-- All download targets, so packages.lock.json is the same whichever one is built. -->
+    <RuntimeIdentifiers>win-x64;win-arm64;osx-arm64;osx-x64;linux-x64;linux-arm64</RuntimeIdentifiers>
+  </PropertyGroup>
+  <!-- Downloads: one self-contained, trimmed, compressed file per OS (dotnet publish -r <rid>). -->
+  <PropertyGroup Condition="'$(RuntimeIdentifier)' != ''">
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <PublishTrimmed>true</PublishTrimmed>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\TodontExport.Core\TodontExport.Core.csproj" />
+  </ItemGroup>
+</Project>
