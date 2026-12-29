@@ -114,9 +114,10 @@ computer, or ask your helper.
 
 ### On a Mac
 
-> **Not yet tested on a Mac.** The Mac versions are built the same way as the Windows and Linux
-> versions, which are tested. These steps follow Apple's own instructions. If you try it on a
-> Mac, please tell us how it went, even if it just worked, on the project's
+> **The Mac versions start correctly.** That was checked automatically on a Mac with an Apple
+> chip and on a Mac with an Intel chip. The first-time warning steps below follow Apple's own
+> instructions, but no Mac user has confirmed them yet. If you try it on a Mac, please tell us
+> how it went, even if it just worked, on the project's
 > [Issues page](https://github.com/cvopicka/todont-export/issues).
 
 1. Open your **Downloads** folder in the Finder.

@@ -1,0 +1,58 @@
+---
+layout: default
+version: 0.1.0
+---
+{% assign v = page.version %}
+{% capture dl %}https://github.com/cvopicka/todont-export/releases/download/v{{ v }}/todont-export-{{ v }}{% endcapture %}
+
+<h1>Save a copy of your Microsoft&nbsp;To&nbsp;Do lists</h1>
+
+<p class="lead">Microsoft is closing To Do on <strong>June 30, 2027</strong>. After that, your lists are gone,
+unless you saved them. ToDon't Export saves them onto your own computer, free.</p>
+
+<p class="promise">It can only READ your lists. It never changes or deletes anything in Microsoft To Do.</p>
+
+<h2>How it works</h2>
+<ol class="steps">
+  <li><strong>Download</strong> the program for your computer, below.</li>
+  <li><strong>Start it.</strong> It asks three short questions. Pressing Enter picks the suggested answer, which saves everything.</li>
+  <li><strong>Sign in to Microsoft</strong> in your browser. Your password goes only to Microsoft.</li>
+  <li><strong>Done.</strong> Your lists are in a new folder in your Documents folder, as a web page you can open, print or save as a PDF, plus a complete copy for other programs.</li>
+</ol>
+<p>It takes about 10 to 20 minutes. Nothing to install, no account, no cost.
+The <a href="{{ '/USER-GUIDE.html' | relative_url }}">User Guide</a> goes step by step, and is written so a helper can read it aloud over the phone.</p>
+
+<h2 id="download">Download</h2>
+<p>Choose your computer. The current version is <strong>{{ v }}</strong>.</p>
+<div class="downloads">
+  <a class="dl" href="{{ dl }}-win-x64.zip"><strong>Windows</strong><span>Most PCs</span></a>
+  <a class="dl" href="{{ dl }}-win-arm64.zip"><strong>Windows on ARM</strong><span>For example Surface Pro X, some Copilot+ PCs</span></a>
+  <a class="dl" href="{{ dl }}-osx-arm64.zip"><strong>Mac with Apple chip</strong><span>M1, M2, M3, M4 or newer</span></a>
+  <a class="dl" href="{{ dl }}-osx-x64.zip"><strong>Mac with Intel chip</strong><span>Most Macs from before 2021</span></a>
+  <a class="dl" href="{{ dl }}-linux-x64.tar.gz"><strong>Linux</strong><span>Normal PCs (x64)</span></a>
+  <a class="dl" href="{{ dl }}-linux-arm64.tar.gz"><strong>Linux on ARM</strong><span>For example a Raspberry Pi, 64-bit</span></a>
+</div>
+<p class="small">Not sure which one? The <a href="{{ '/USER-GUIDE.html#2-download-the-right-file' | relative_url }}">User Guide</a> shows how to check.
+All files, with their <code>SHA256SUMS</code> checksums, are on the <a href="https://github.com/cvopicka/todont-export/releases/latest">Releases page</a>.</p>
+
+<p class="note"><strong>Windows:</strong> before unzipping, right-click the zip file, choose <strong>Properties</strong>, tick <strong>Unblock</strong>, and click <strong>OK</strong>.
+Windows then does not stop the program later.<br>
+<strong>Mac:</strong> checked to start on Apple-chip and Intel Macs. If you try it, please <a href="https://github.com/cvopicka/todont-export/issues">tell us how the first-time steps went</a>, even if it just worked.</p>
+
+<h2>What gets saved</h2>
+<ul>
+  <li>All your lists, including lists other people shared with you</li>
+  <li>Every task, with its steps, notes, due date, reminder, importance and repeat settings</li>
+  <li>Files attached to your tasks</li>
+  <li>Finished tasks too, if you want them</li>
+</ul>
+<p>Microsoft does not let any program read list groups, My Day, your own sort order, or files attached to lists someone else shared with you.
+The <a href="{{ '/USER-GUIDE.html#9-what-cannot-be-saved' | relative_url }}">User Guide</a> explains this.</p>
+
+<h2>Is it safe?</h2>
+<ul>
+  <li><strong>Read-only.</strong> It asks Microsoft for one permission only: to read your tasks. It cannot read your email, files or anything else.</li>
+  <li><strong>Private.</strong> Your lists go from Microsoft straight to your computer, and nowhere else. No account with us, no tracking. See <a href="{{ '/PRIVACY.html' | relative_url }}">Privacy</a>.</li>
+  <li><strong>Open.</strong> The <a href="https://github.com/cvopicka/todont-export">source code</a> is public, and every download is listed with its checksum.</li>
+  <li><strong>Small and free.</strong> Because it is not from a big company, Windows and Mac show a warning the first time. The User Guide shows exactly what to click.</li>
+</ul>

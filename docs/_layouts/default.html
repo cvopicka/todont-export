@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>{{ page.title | default: "ToDon't Export" }}{% if page.title %} · ToDon't Export{% endif %}</title>
+<link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="{{ '/' | relative_url }}">ToDon't Export</a>
+  <nav aria-label="Site">
+    <a href="{{ '/#download' | relative_url }}">Download</a>
+    <a href="{{ '/USER-GUIDE.html' | relative_url }}">User Guide</a>
+    <a href="{{ '/PRIVACY.html' | relative_url }}">Privacy</a>
+    <a href="https://github.com/cvopicka/todont-export">Source code</a>
+  </nav>
+</div></header>
+<main class="wrap">
+{{ content }}
+</main>
+<footer class="foot"><div class="wrap">
+  <p>ToDon't Export is free software (BSD 3-Clause). It is not made by, affiliated with or endorsed by Microsoft.
+  <a href="{{ '/PRIVACY.html' | relative_url }}">Privacy</a> ·
+  <a href="{{ '/TERMS.html' | relative_url }}">Terms</a> ·
+  <a href="https://github.com/cvopicka/todont-export/blob/main/SECURITY.md">Security</a> ·
+  <a href="https://github.com/cvopicka/todont-export/issues">Questions and feedback</a></p>
+  <p>This website uses no cookies, no tracking and no scripts.</p>
+</div></footer>
+</body>
+</html>

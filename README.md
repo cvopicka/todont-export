@@ -9,7 +9,8 @@ To Do on June 30, 2027.
 - **Everything you can get.** Lists (including lists shared with you), tasks, steps, notes,
   due dates, repeats and attached files, plus copies you can read, print or open in a spreadsheet.
 - **Windows, Mac and Linux.** One program, nothing to install.
-  The Mac versions are not tested yet: if you try one, please tell us how it went in an [issue](https://github.com/cvopicka/todont-export/issues).
+  The Mac versions are checked automatically to start on Apple-chip and Intel Macs; if you
+  try one, please tell us how the first-time steps went in an [issue](https://github.com/cvopicka/todont-export/issues).
 
 **Download: [latest release](https://github.com/cvopicka/todont-export/releases/latest)** · **How to use it: [User Guide](docs/USER-GUIDE.md)**
 

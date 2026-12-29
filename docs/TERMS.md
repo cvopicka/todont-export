@@ -1,7 +1,7 @@
 # Terms of use
 
 ToDon't Export is free software. You may use, copy and share it under the
-[BSD 3-Clause license](../LICENSE).
+[BSD 3-Clause license](https://github.com/cvopicka/todont-export/blob/main/LICENSE).
 
 1. **It is free.** There is no charge, no account and no subscription.
 2. **It only reads.** It saves a copy of your Microsoft To Do lists onto your computer. It never

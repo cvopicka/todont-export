@@ -82,7 +82,9 @@ signing tool is needed in CI. **Windows x64 confirmed (2026-11-28, by the owner)
 user guide (Unblock, Extract All, run, prompts) worked start to finish with no surprises.
 **macOS: released as untested (decided 2026-12-27).** No Mac tester was available; the guide and
 README say so and ask Mac users for feedback (GitHub Issues once the mirror exists).
-Still to confirm: the binary starts on a real Apple Silicon Mac.
+**macOS start-up confirmed (2026-12-28):** `mac-check` passed on `macos-15` (Apple chip) and
+`macos-15-intel` for `v0.1.0` (checksum, unpack, signature, `--version`, `--help`). Still
+unconfirmed: the Gatekeeper first-run steps and a full run with sign-in by a real Mac user.
 The owner has no Mac. Proposal (decide when building CI): a small smoke-test workflow on the public
 GitHub mirror's free macOS arm64 runner that downloads the release build and runs it; all building
 stays on Gitea. Gatekeeper screenshots for the user guide come from the first Mac user; until
@@ -342,12 +344,28 @@ An existing app imports `export.json`. **Do not invent a new format.**
   2. Settings → Code security → turn on Private vulnerability reporting.
   3. Releases: create `v0.1.0` from the tag, attach the 7 Gitea-built files, description from
      the Gitea release plus the Windows Unblock tip; publish.
-  4. Actions → mac-check → Run workflow `0.1.0`; if both Macs pass, change "untested" to
-     "starts on macOS" in the guide, README and here.
+  4. ✅ (2026-12-28) mac-check passed on both Macs; wording changed to "starts on Mac".
   5. Entra app → Branding & properties: Terms and Privacy URLs (the GitHub `docs/TERMS.md` and
      `docs/PRIVACY.md` pages).
   6. ✅ (2026-12-28) Real GitHub links in the guide, README, Privacy, Terms, the release README
      and the release description (with the Windows Unblock tip).
+
+## Website (GitHub Pages), decided 2026-12-28
+
+- Served by GitHub Pages from `main` → `/docs` (no build workflow of ours). Domains
+  `todont-export.com` (main) and `todontexport.com` (forwards to it), bought with WHOIS privacy and
+  auto-renew: **never let them lapse** (the name is printed in guides and on Microsoft's consent
+  screen). Custom domain via a committed `docs/CNAME` (never set only in GitHub's UI: the push
+  mirror force-pushes and would wipe a commit made on GitHub).
+- `docs/index.html` (home, download buttons), `docs/_layouts/default.html` (shared header and
+  footer for the Markdown pages), `docs/style.css`, `docs/favicon.svg`, `docs/_config.yml`
+  (kramdown GFM so heading anchors match GitHub's). No scripts, cookies, tracking, web fonts or
+  external requests; CSP `default-src 'none'`.
+- `docs/.well-known/microsoft-identity-association.json` proves to Microsoft that the domain belongs
+  to the app (publisher domain verification by file; the Entra tenant offered no DNS option).
+  It must stay online at `https://todont-export.com/.well-known/…` permanently.
+- **On every release**: update `version:` in the front matter of `docs/index.html` (the download
+  buttons link to that version's files).
 
 ## Commit safety tooling
 
