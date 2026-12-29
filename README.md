@@ -12,7 +12,7 @@ To Do on June 30, 2027.
   The Mac versions are checked automatically to start on Apple-chip and Intel Macs; if you
   try one, please tell us how the first-time steps went in an [issue](https://github.com/cvopicka/todont-export/issues).
 
-**Download: [latest release](https://github.com/cvopicka/todont-export/releases/latest)** · **How to use it: [User Guide](docs/USER-GUIDE.md)**
+**Website and downloads: <https://todont-export.com>** · [User Guide](docs/USER-GUIDE.md) · [All releases](https://github.com/cvopicka/todont-export/releases/latest)
 
 ## For developers
 

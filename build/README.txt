@@ -38,7 +38,7 @@ account anyway, go to: https://account.microsoft.com/privacy/app-access
 
 
 Newest version, full guide and help:
-  https://github.com/cvopicka/todont-export
+  https://todont-export.com
 
 
 This is free software under the BSD 3-Clause license (see LICENSE.txt).

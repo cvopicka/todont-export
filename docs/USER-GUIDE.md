@@ -46,11 +46,10 @@ Good to know:
 
 ## 2. Download the right file
 
-Go to the download page,
-**<https://github.com/cvopicka/todont-export/releases/latest>**,
-and click the file that matches your computer:
+Go to **<https://todont-export.com>** and click the button that matches your computer.
+(All files are also on the [Releases page](https://github.com/cvopicka/todont-export/releases/latest).)
 
-| Your computer | Download this file |
+| Your computer | The file is called |
 |---|---|
 | Windows (most PCs) | `todont-export-<version>-win-x64.zip` |
 | Windows on an ARM chip (for example Surface Pro X, some Copilot+ PCs) | `todont-export-<version>-win-arm64.zip` |

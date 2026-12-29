@@ -364,6 +364,10 @@ An existing app imports `export.json`. **Do not invent a new format.**
 - **Publisher domain** (2026-12-28): `todont-export.com` verified in the Entra tenant by a DNS TXT
   record (`MS=ms…`, keep it **permanently**) and set as the app's publisher domain, so the
   consent screen names it. Not the tenant's primary domain.
+- **Live (2026-12-28)** at https://todont-export.com (`www` → apex; `todontexport.com` forwards by
+  the registrar, http only). GitHub's own Pages workflow needed "Allow actions created by GitHub"
+  in the repo's Actions settings (still no third-party actions). If Pages ever stops building,
+  re-save the Pages source (toggle the folder and back) to start a build.
 - **On every release**: update `version:` in the front matter of `docs/index.html` (the download
   buttons link to that version's files).
 

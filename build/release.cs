@@ -47,7 +47,7 @@ string body = $"""
     - Linux: todont-export-{version}-linux-x64.tar.gz (or linux-arm64)
 
     Windows: before unzipping, right-click the zip, choose Properties, tick Unblock, click OK.
-    How to use it: docs/USER-GUIDE.md in this repository.
+    How to use it: https://todont-export.com/USER-GUIDE.html
 
     Each download contains the program, README.txt (how to start it) and LICENSE.txt.
     SHA256SUMS lists the SHA-256 checksum of every download.
