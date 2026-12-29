@@ -361,9 +361,9 @@ An existing app imports `export.json`. **Do not invent a new format.**
   footer for the Markdown pages), `docs/style.css`, `docs/favicon.svg`, `docs/_config.yml`
   (kramdown GFM so heading anchors match GitHub's). No scripts, cookies, tracking, web fonts or
   external requests; CSP `default-src 'none'`.
-- `docs/.well-known/microsoft-identity-association.json` proves to Microsoft that the domain belongs
-  to the app (publisher domain verification by file; the Entra tenant offered no DNS option).
-  It must stay online at `https://todont-export.com/.well-known/…` permanently.
+- **Publisher domain** (2026-12-28): `todont-export.com` verified in the Entra tenant by a DNS TXT
+  record (`MS=ms…`, keep it **permanently**) and set as the app's publisher domain, so the
+  consent screen names it. Not the tenant's primary domain.
 - **On every release**: update `version:` in the front matter of `docs/index.html` (the download
   buttons link to that version's files).
 

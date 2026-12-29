@@ -4,8 +4,5 @@ title: "ToDon't Export"
 markdown: kramdown
 kramdown:
   input: GFM   # GitHub-style heading anchors, same as on the repository pages
-# Jekyll skips folders starting with a dot unless listed here.
-include:
-  - .well-known
 exclude:
   - README.md
