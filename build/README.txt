@@ -37,4 +37,8 @@ The program can only read your lists. To remove its permission from your Microso
 account anyway, go to: https://account.microsoft.com/privacy/app-access
 
 
+Newest version, full guide and help:
+  https://github.com/cvopicka/todont-export
+
+
 This is free software under the BSD 3-Clause license (see LICENSE.txt).

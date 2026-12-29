@@ -43,4 +43,4 @@ ToDon't Export is not made by, affiliated with or endorsed by Microsoft.
 
 ## Questions
 
-Please ask on the project's **Issues** page on GitHub.
+Please ask on the project's [Issues page](https://github.com/cvopicka/todont-export/issues) on GitHub.

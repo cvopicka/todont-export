@@ -46,6 +46,9 @@ string body = $"""
     - Mac with Intel chip: todont-export-{version}-osx-x64.zip
     - Linux: todont-export-{version}-linux-x64.tar.gz (or linux-arm64)
 
+    Windows: before unzipping, right-click the zip, choose Properties, tick Unblock, click OK.
+    How to use it: docs/USER-GUIDE.md in this repository.
+
     Each download contains the program, README.txt (how to start it) and LICENSE.txt.
     SHA256SUMS lists the SHA-256 checksum of every download.
     """;

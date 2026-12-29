@@ -46,7 +46,9 @@ Good to know:
 
 ## 2. Download the right file
 
-Go to the download page and click the file that matches your computer:
+Go to the download page,
+**<https://github.com/cvopicka/todont-export/releases/latest>**,
+and click the file that matches your computer:
 
 | Your computer | Download this file |
 |---|---|
@@ -114,7 +116,8 @@ computer, or ask your helper.
 
 > **Not yet tested on a Mac.** The Mac versions are built the same way as the Windows and Linux
 > versions, which are tested. These steps follow Apple's own instructions. If you try it on a
-> Mac, please tell us how it went, even if it just worked, on the project's **Issues** page.
+> Mac, please tell us how it went, even if it just worked, on the project's
+> [Issues page](https://github.com/cvopicka/todont-export/issues).
 
 1. Open your **Downloads** folder in the Finder.
    Safari usually unpacks the zip file for you. If you see a zip file instead of a folder,

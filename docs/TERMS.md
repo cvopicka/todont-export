@@ -12,5 +12,5 @@ ToDon't Export is free software. You may use, copy and share it under the
 5. **Not Microsoft.** ToDon't Export is not made by, affiliated with or endorsed by Microsoft.
    Microsoft and Microsoft To Do are trademarks of the Microsoft group of companies.
    Using Microsoft's services is subject to Microsoft's own terms.
-6. **Download it only from the official Releases page** of the project on GitHub, and check the
+6. **Download it only from the official [Releases page](https://github.com/cvopicka/todont-export/releases)** of the project on GitHub, and check the
    file against `SHA256SUMS` if you can. Copies from elsewhere may have been changed.

@@ -329,6 +329,26 @@ An existing app imports `export.json`. **Do not invent a new format.**
 - `docs/PRIVACY.md` and `docs/TERMS.md`: for the Entra app's Privacy and Terms URLs (GitHub
   addresses of those pages). `SECURITY.md`: GitHub private vulnerability reporting.
 
+- **Status (2026-12-27)**: GitHub repo created, **still private**; fine-grained token (only that
+  repo; Contents + Workflows read/write; 1 year) stored in the public Gitea repo's push mirror
+  (sync on push); Actions off in the public Gitea repo; public history (2 commits, tag `v0.1.0`)
+  mirrored and verified. GitHub settings done: Wikis/Projects off, Issues on, Actions limited to
+  the owner's own (none used), workflow token read-only.
+- **Updating the public repo**: `build/public-snapshot.sh main "<message>"` (add `<version>` for a
+  release, using the private tag as `<ref>`), then the owner runs `git push public` (the remote's
+  push rules send only `public` → `main` and `public/v*` → `v*`).
+- **Go-public checklist** (when the owner decides):
+  1. GitHub: Settings → General → Danger Zone → change visibility to Public.
+  2. Settings → Code security → turn on Private vulnerability reporting.
+  3. Releases: create `v0.1.0` from the tag, attach the 7 Gitea-built files, description from
+     the Gitea release plus the Windows Unblock tip; publish.
+  4. Actions → mac-check → Run workflow `0.1.0`; if both Macs pass, change "untested" to
+     "starts on macOS" in the guide, README and here.
+  5. Entra app → Branding & properties: Terms and Privacy URLs (the GitHub `docs/TERMS.md` and
+     `docs/PRIVACY.md` pages).
+  6. ✅ (2026-12-28) Real GitHub links in the guide, README, Privacy, Terms, the release README
+     and the release description (with the Windows Unblock tip).
+
 ## Commit safety tooling
 
 - `.githooks/pre-commit` (enabled with `git config core.hooksPath .githooks`) runs
