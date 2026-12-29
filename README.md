@@ -30,6 +30,12 @@ To Do on June 30, 2027.
 
 ToDon't Export is not made by, affiliated with or endorsed by Microsoft.
 
+## Support
+
+ToDon't Export is a free hobby project. If it helped you and you want to say thanks, you can
+[leave a tip on Ko-fi](https://ko-fi.com/cvopicka). It is completely optional: the program is the
+same for everyone, and nothing is offered in return.
+
 ## License
 
 BSD 3-Clause. See [LICENSE](LICENSE).

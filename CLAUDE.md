@@ -52,6 +52,10 @@ Wording should be easy to read aloud over the phone: short sentences, numbered s
   No mention of other projects in the app, docs or output (the reference's project name and "NAS"
   wording do not carry over).
 - **Output folder private**: directory mode 700, files 600 on Linux/macOS.
+- **No payment or sponsor prompts in the program, ever** (decided 2026-12-28): never stress
+  people. Optional tips via Ko-fi are mentioned only in the README, the website footer, the Terms
+  page and `.github/FUNDING.yml`; never in the program or the guide's steps. A hobby project:
+  nothing is offered in return.
 - **Plain-language messages only.** No stack traces, HTTP codes or Graph error text on screen.
   Technical detail may go into `export.json` → `problems` (same as the reference).
 
@@ -331,7 +335,8 @@ An existing app imports `export.json`. **Do not invent a new format.**
 - `docs/PRIVACY.md` and `docs/TERMS.md`: for the Entra app's Privacy and Terms URLs (GitHub
   addresses of those pages). `SECURITY.md`: GitHub private vulnerability reporting.
 
-- **Status (2026-12-27)**: GitHub repo created, **still private**; fine-grained token (only that
+- **Status (2026-12-28)**: repo **public**, `v0.1.0` released on GitHub, private vulnerability
+  reporting on, website live. Earlier (2026-12-27): GitHub repo created; fine-grained token (only that
   repo; Contents + Workflows read/write; 1 year) stored in the public Gitea repo's push mirror
   (sync on push); Actions off in the public Gitea repo; public history (2 commits, tag `v0.1.0`)
   mirrored and verified. GitHub settings done: Wikis/Projects off, Issues on, Actions limited to
@@ -345,8 +350,8 @@ An existing app imports `export.json`. **Do not invent a new format.**
   3. Releases: create `v0.1.0` from the tag, attach the 7 Gitea-built files, description from
      the Gitea release plus the Windows Unblock tip; publish.
   4. ✅ (2026-12-28) mac-check passed on both Macs; wording changed to "starts on Mac".
-  5. Entra app → Branding & properties: Terms and Privacy URLs (the GitHub `docs/TERMS.md` and
-     `docs/PRIVACY.md` pages).
+  5. ✅ (2026-12-28) Entra app → Branding & properties: home page https://todont-export.com,
+     Terms `/TERMS.html`, Privacy `/PRIVACY.html`; publisher domain todont-export.com.
   6. ✅ (2026-12-28) Real GitHub links in the guide, README, Privacy, Terms, the release README
      and the release description (with the Windows Unblock tip).
 
@@ -365,7 +370,7 @@ An existing app imports `export.json`. **Do not invent a new format.**
   record (`MS=ms…`, keep it **permanently**) and set as the app's publisher domain, so the
   consent screen names it. Not the tenant's primary domain.
 - **Live (2026-12-28)** at https://todont-export.com (`www` → apex; `todontexport.com` forwards by
-  the registrar, http only). GitHub's own Pages workflow needed "Allow actions created by GitHub"
+  the registrar: http only, 302; the registrar offers nothing else, accepted). GitHub's own Pages workflow needed "Allow actions created by GitHub"
   in the repo's Actions settings (still no third-party actions). If Pages ever stops building,
   re-save the Pages source (toggle the folder and back) to start a build.
 - **On every release**: update `version:` in the front matter of `docs/index.html` (the download

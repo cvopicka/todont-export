@@ -3,7 +3,9 @@
 ToDon't Export is free software. You may use, copy and share it under the
 [BSD 3-Clause license](https://github.com/cvopicka/todont-export/blob/main/LICENSE).
 
-1. **It is free.** There is no charge, no account and no subscription.
+1. **It is free.** There is no charge, no account and no subscription. It is a hobby project.
+   Tips are welcome but completely optional: they buy no features, support or promises,
+   and the program never asks for money.
 2. **It only reads.** It saves a copy of your Microsoft To Do lists onto your computer. It never
    changes or deletes anything in Microsoft To Do.
 3. **No warranty.** It is provided "as is", without any warranty, as the license says. Please
